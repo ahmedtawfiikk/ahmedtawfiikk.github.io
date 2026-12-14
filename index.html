@@ -45,6 +45,7 @@
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
     <symbol id="i-film" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></symbol>
     <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .8 3.5 2.8 3.5 5.7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   </defs>
 </svg>
@@ -177,8 +178,94 @@
   </div>
 </section>
 
+<!-- Zonx -->
+<section class="band alt" id="zonx" aria-labelledby="zonx-h">
+  <div class="in">
+    <p class="kicker">Team project · 2026 · Laravel, React, TypeScript, PostgreSQL</p>
+    <h2 id="zonx-h">Zonx, a delivery and cash-on-delivery platform for merchants and couriers</h2>
+    <p class="sub">ZONE-X takes merchants' orders, hands them to couriers, tracks every delivery and return, and settles the cash. Built with one other developer; in private development.</p>
+
+    <div class="case">
+      <figure class="zx-pic" role="img" aria-label="Illustration: a ZONE-X waybill with a barcode and a cash-on-delivery amount, next to an append-only ledger whose lines add up to zero.">
+        <div class="waybill">
+          <div class="wb-top"><b>ZONE-X</b><span>Waybill</span></div>
+          <div class="wb-body">
+            <div class="wb-row"><span>Order</span><b class="num">ZX-10482</b></div>
+            <svg class="barcode" id="barcode" viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="wb-grid">
+              <div><span>To</span><b>Mona Adel</b><em>Heliopolis, Cairo</em></div>
+              <div><span>Status</span><b class="st">Out for delivery</b></div>
+            </div>
+            <div class="wb-cod"><span>Cash on delivery</span><b>EGP 1,250</b></div>
+          </div>
+        </div>
+        <div class="ledger">
+          <p class="lg-h"><svg class="ic"><use href="#i-lock"/></svg>Ledger, append-only</p>
+          <div class="lg-row"><span>Collected by courier</span><b>+1,250</b></div>
+          <div class="lg-row"><span>Courier part</span><b>−45</b></div>
+          <div class="lg-row"><span>ZONE-X part</span><b>−35</b></div>
+          <div class="lg-row"><span>Merchant payout</span><b>−1,170</b></div>
+          <div class="lg-row tot"><span>Balance</span><b>0</b></div>
+          <p class="lg-f">Update or delete: refused by the database</p>
+        </div>
+        <figcaption>Illustration with sample values. The app itself is private.</figcaption>
+      </figure>
+
+      <div class="built">
+        <h3>What the platform does</h3>
+        <ul class="ticks">
+          <li><svg class="ic"><use href="#i-check"/></svg><span>Orders come in from merchants' Excel files and Shopify stores, and go out to couriers by Excel file or by courier API.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span>Waybills print with a barcode that scans. Returns are received and handed back with a signed receipt.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span>Money: courier settlements, merchant payouts and profit, recorded on a ledger that is only ever added to.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span>Admin and Merchant roles, email invitations, a phone code at sign-in, and a log of who did what.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span>Every screen in English and Arabic, right to left, with each person's language saved.</span></li>
+        </ul>
+        <h3 class="eng-h">How it's engineered</h3>
+        <ul class="ticks">
+          <li><svg class="ic"><use href="#i-shield"/></svg><span><strong>The database enforces the rules.</strong> PostgreSQL triggers refuse any change to order history or ledger rows, and checks keep the money adding up.</span></li>
+          <li><svg class="ic"><use href="#i-shield"/></svg><span>A test fails if any Arabic translation is missing, so a half-translated screen cannot ship.</span></li>
+          <li><svg class="ic"><use href="#i-shield"/></svg><span>Runs in Docker Compose. Tests use their own database and refuse to touch any other.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flowcard">
+      <h3>An order's life, modelled as 14 statuses</h3>
+      <div class="path">
+        <p class="pl">Delivery</p>
+        <ol class="steps">
+          <li>Ready</li>
+          <li>With courier</li>
+          <li>Out for delivery</li>
+          <li class="res">Delivered, cash collected</li>
+        </ol>
+      </div>
+      <div class="path">
+        <p class="pl">Return</p>
+        <ol class="steps">
+          <li>Refused or no answer</li>
+          <li>Coming back</li>
+          <li>At ZONE-X</li>
+          <li class="res">Handed back, receipt signed</li>
+        </ol>
+      </div>
+      <div class="path ci">
+        <p class="pl">Every PR</p>
+        <ol class="steps pipe">
+          <li>TypeScript check</li>
+          <li>Vitest</li>
+          <li>Production build</li>
+          <li>PHPUnit</li>
+          <li class="res">Pint style check</li>
+        </ol>
+      </div>
+      <p class="note"><svg class="ic"><use href="#i-check"/></svg>The last row runs in GitHub Actions on every pull request and every push to main.</p>
+    </div>
+  </div>
+</section>
+
 <!-- Mobile app -->
-<section class="band alt" id="mobile" aria-labelledby="mobile-h">
+<section class="band" id="mobile" aria-labelledby="mobile-h">
   <div class="in swim">
     <div class="phone-col">
       <div class="phone" role="img" aria-label="Illustration of the app's results screen: a swimmer with a pose overlay, stroke count, strokes per minute, a stroke-rate chart and predicted times.">
@@ -252,7 +339,7 @@
 </section>
 
 <!-- Other projects -->
-<section class="band" id="projects" aria-labelledby="projects-h">
+<section class="band alt" id="projects" aria-labelledby="projects-h">
   <div class="in">
     <h2 id="projects-h">More projects</h2>
     <div class="rows">
@@ -265,7 +352,7 @@
 </section>
 
 <!-- Experience -->
-<section class="band alt" id="experience" aria-labelledby="exp-h">
+<section class="band" id="experience" aria-labelledby="exp-h">
   <div class="in exp">
     <div>
       <h2 id="exp-h">Experience</h2>
@@ -293,7 +380,7 @@
 </section>
 
 <!-- Skills and training -->
-<section class="band" id="skills" aria-labelledby="skills-h">
+<section class="band alt" id="skills" aria-labelledby="skills-h">
   <div class="in">
     <h2 id="skills-h">Skills and training</h2>
     <div class="roadmap">

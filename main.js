@@ -5,7 +5,8 @@
 
   /* ---------- Content ---------- */
   const jobs = [
-    { when: '2026', role: 'MR Chemistry e-learning platform', org: 'Freelance project', d: 'Designed, built and launched mr-chemistry.com, a paid e-learning platform with Paymob payments, role-based access and protected video.', now: true },
+    { when: 'Dec 2026', role: 'Zonx delivery platform', org: 'Team project, with one other developer', d: 'Laravel, React and PostgreSQL platform for orders, couriers, returns and cash-on-delivery settlements, with database-enforced money rules and CI on every pull request.', now: true },
+    { when: '2026', role: 'MR Chemistry e-learning platform', org: 'Freelance project', d: 'Designed, built and launched mr-chemistry.com, a paid e-learning platform with Paymob payments, role-based access and protected video.' },
     { when: 'Sep 2024', role: 'HPC and IT Intern', org: 'TGS (Energy Data and Insights), Cairo', d: 'Configured and maintained HPC cluster environments; supported parallel processing and system optimization.' },
     { when: 'Aug 2024', role: 'Microsoft SQL and API Intern', org: 'ZingHR, Dubai, UAE', d: 'Optimized SQL Server databases and queries; built and integrated RESTful APIs for backend data handling.' },
     { when: 'Jun 2024', role: 'Oracle Database Intern', org: 'MIDOR (Middle East Oil Refinery), Cairo', d: 'Data modeling, PL/SQL, performance tuning, backup and recovery, and SQL query optimization for large systems.' },
@@ -19,10 +20,10 @@
   ];
 
   const skills = [
-    { name: 'Languages', items: ['Java', 'Python', 'JavaScript', 'C#', 'C++', 'C', 'Dart'] },
-    { name: 'Frameworks', items: ['Next.js', 'React', 'Node.js', 'Express', 'Flutter', 'MediaPipe'] },
-    { name: 'Databases', items: ['Firebase (Firestore)', 'Oracle Database', 'Microsoft SQL Server'] },
-    { name: 'Payments and tools', items: ['Paymob', 'REST APIs', 'Git', 'Docker', 'CI/CD', 'Jira'] },
+    { name: 'Languages', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'PHP', 'C#', 'C++', 'C', 'Dart'] },
+    { name: 'Frameworks', items: ['Next.js', 'React', 'Node.js', 'Express', 'Laravel', 'Tailwind CSS', 'Flutter', 'MediaPipe'] },
+    { name: 'Databases', items: ['PostgreSQL', 'Firebase (Firestore)', 'Oracle Database', 'Microsoft SQL Server'] },
+    { name: 'Payments and tools', items: ['Paymob', 'Shopify API', 'REST APIs', 'Git', 'GitHub Actions', 'Docker', 'CI/CD', 'Jira'] },
     { name: 'Concepts', items: ['OOP', 'Design patterns', 'Clean code', 'System design', 'Testing', 'Web security', 'Machine learning', 'Computer vision'] }
   ];
 
@@ -38,6 +39,19 @@
 
   $('#tracks').innerHTML = tracks.map(t => `<div class="track"><h4>${esc(t.name)}</h4>${chips(t.items)}</div>`).join('');
   $('#skillrows').innerHTML = skills.map(s => `<div class="srow"><h3>${esc(s.name)}</h3>${chips(s.items)}</div>`).join('');
+
+  /* ---------- Waybill barcode (decorative) ---------- */
+  const bc = $('#barcode');
+  if (bc) {
+    let x = 6, seed = 10482, bars = '';
+    while (x < 212) {
+      seed = (seed * 9301 + 49297) % 233280;
+      const w = 1 + (seed % 3);
+      bars += `<rect x="${x}" y="0" width="${w}" height="56"/>`;
+      x += w + 1 + ((seed >> 4) % 3);
+    }
+    bc.innerHTML = bars;
+  }
 
   /* ---------- Architecture wires ---------- */
   const arch = $('#arch');
