@@ -76,7 +76,7 @@
       <p class="lead">Software engineer. I design, build and ship full-stack web products. My latest, <a href="https://mr-chemistry.com" target="_blank" rel="noopener">mr-chemistry.com</a>, is a live e-learning platform with card payments, role-based access and protected video, built and launched by me.</p>
       <ul class="facts">
         <li><svg class="ic"><use href="#i-cap"/></svg>BSc Computer Science, Software Engineering, British University in Egypt, 2026</li>
-        <li><svg class="ic"><use href="#i-brief"/></svg>Four internships: full-stack, Oracle and SQL Server databases, HPC, REST APIs</li>
+        <li><svg class="ic"><use href="#i-brief"/></svg>Five internships: software engineering, full-stack, Oracle and SQL Server databases, HPC, REST APIs</li>
         <li><svg class="ic"><use href="#i-pin"/></svg>Cairo, Egypt</li>
       </ul>
       <div class="ctas">
@@ -382,16 +382,36 @@
 <!-- Skills and training -->
 <section class="band alt" id="skills" aria-labelledby="skills-h">
   <div class="in">
-    <h2 id="skills-h">Skills and training</h2>
+    <h2 id="skills-h">Training and skills</h2>
     <div class="roadmap">
       <div class="rm-head">
         <div>
+          <p class="rm-k">Software engineering internship · Trainglz LLC · 2 months, 2026</p>
           <h3>Internship 2026 software engineering roadmap</h3>
-          <p>A structured roadmap from <a href="https://roadmap.sh" target="_blank" rel="noopener">roadmap.sh</a>, with hands-on assignments for every track.</p>
+          <p>I completed the full roadmap, based on <a href="https://roadmap.sh" target="_blank" rel="noopener">roadmap.sh</a>, with a hands-on assignment for every track.</p>
         </div>
         <span class="done"><svg class="ic"><use href="#i-check"/></svg>Completed</span>
       </div>
       <div class="tracks" id="tracks"></div>
+
+      <div class="hands">
+        <div class="hands-text">
+          <h4>The hands-on project: a task tracker in Java and PostgreSQL</h4>
+          <p class="hands-sub">One codebase that grew with each assignment, from in-memory collections to a multi-user, multi-project PostgreSQL tracker.</p>
+          <ul class="ticks">
+            <li><svg class="ic"><use href="#i-check"/></svg><span><strong>Design patterns where they earn their place:</strong> Factory Method for task types, Strategy for sorting and filtering, Abstract Factory to switch storage between memory and PostgreSQL with one setting.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><strong>Safe, fast SQL through JDBC:</strong> every value in a prepared statement, sort columns from a fixed enum so nothing typed reaches the query, and any page of tasks with its tags in 2 queries, with no N+1.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><strong>Transactions I can prove:</strong> moving a task between projects is atomic, shown with a test switch that fails halfway and leaves the data unchanged.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><strong>All-or-nothing CSV import:</strong> 10,000 rows in about 2 seconds with JDBC batches. One bad row and nothing is saved, with every error listed by line.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><strong>Rules in the database:</strong> check constraints and foreign keys reject bad data, even when typed straight into psql.</span></li>
+          </ul>
+          <a class="btn ghost" href="https://github.com/ahmedtawfiikk/Tasks" target="_blank" rel="noopener">See the code on GitHub<svg class="ic"><use href="#i-out"/></svg></a>
+        </div>
+        <figure class="perf">
+          <figcaption class="perf-h"><b>Indexes measured with EXPLAIN ANALYZE</b><span>On 500,000 generated tasks. Each row is scaled to its own time before the index.</span></figcaption>
+          <div id="perf" class="perf-rows"></div>
+        </figure>
+      </div>
     </div>
     <div class="skills" id="skillrows"></div>
   </div>

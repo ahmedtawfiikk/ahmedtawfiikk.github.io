@@ -6,6 +6,7 @@
   /* ---------- Content ---------- */
   const jobs = [
     { when: 'Dec 2026', role: 'Zonx delivery platform', org: 'Team project, with one other developer', d: 'Laravel, React and PostgreSQL platform for orders, couriers, returns and cash-on-delivery settlements, with database-enforced money rules and CI on every pull request.', now: true },
+    { when: '2026 · 2 months', role: 'Software Engineering Intern', org: 'Trainglz LLC', d: 'Completed the Internship 2026 software engineering roadmap, with a hands-on assignment for every track: OOP and design patterns, SQL and PostgreSQL, testing, security and system design. Built a Java and PostgreSQL task tracker across the assignments, including measured index tuning on 500,000 tasks.' },
     { when: '2026', role: 'MR Chemistry e-learning platform', org: 'Freelance project', d: 'Designed, built and launched mr-chemistry.com, a paid e-learning platform with Paymob payments, role-based access and protected video.' },
     { when: 'Sep 2024', role: 'HPC and IT Intern', org: 'TGS (Energy Data and Insights), Cairo', d: 'Configured and maintained HPC cluster environments; supported parallel processing and system optimization.' },
     { when: 'Aug 2024', role: 'Microsoft SQL and API Intern', org: 'ZingHR, Dubai, UAE', d: 'Optimized SQL Server databases and queries; built and integrated RESTful APIs for backend data handling.' },
@@ -39,6 +40,26 @@
 
   $('#tracks').innerHTML = tracks.map(t => `<div class="track"><h4>${esc(t.name)}</h4>${chips(t.items)}</div>`).join('');
   $('#skillrows').innerHTML = skills.map(s => `<div class="srow"><h3>${esc(s.name)}</h3>${chips(s.items)}</div>`).join('');
+
+  /* ---------- Index timings (Tasks repo, docs/INDEXES.md) ---------- */
+  const perf = [
+    { q: 'Top 3 people per project', b: 54839, a: 1197 },
+    { q: 'Task list, biggest project, page 3', b: 155, a: 0.3 },
+    { q: 'Overdue tasks', b: 180, a: 90 },
+    { q: 'Tasks with all given tags', b: 167, a: 90 }
+  ];
+  const ms = v => v >= 1000 ? `${(v / 1000).toFixed(1)} s` : `${v} ms`;
+  const perfEl = $('#perf');
+  if (perfEl) perfEl.innerHTML = perf.map(p => {
+    const pct = Math.max(p.a / p.b * 100, 0.6);
+    const x = p.b / p.a;
+    const gain = x >= 10 ? `${Math.round(x).toLocaleString('en')}× faster` : `${x.toFixed(1)}× faster`;
+    return `<div class="pr">
+      <p class="pr-q"><span>${esc(p.q)}</span><b>${gain}</b></p>
+      <div class="bar-b"><span>Before: ${ms(p.b)}</span></div>
+      <div class="bar-a" style="--w:${pct.toFixed(2)}%"><i></i><span>After: ${ms(p.a)}</span></div>
+    </div>`;
+  }).join('');
 
   /* ---------- Waybill barcode (decorative) ---------- */
   const bc = $('#barcode');
